@@ -56,16 +56,15 @@ const props = defineProps({
     settings: Object,
 })
 
-const emit = defineEmits(['back', 'add-item'])
+const emit = defineEmits(['back'])
 const cart = useCartStore()
 
+// Every item opens the item pop-up (quantity, special instructions, and any options).
+// Before this fix, items with no options emitted an "add-item" event that nothing listened
+// for, so clicking "+ Add" on them did nothing and they could never be ordered.
 function selectItem(item) {
     if (!item.is_active) return
-    if (item.options && item.options.length > 0) {
-        cart.openAddItem(item, props.settings)
-    } else {
-        emit('add-item', item, null)
-    }
+    cart.openAddItem(item, props.settings)
 }
 
 function stripTags(html) {
